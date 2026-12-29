@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Amigo Ano Novo</title>
+<meta name="description" content="Toque para ver quem você tirou.">
+<meta property="og:title" content="Amigo secreto de Ano Novo">
+<meta property="og:description" content="Toque para ver quem você tirou.">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{--noite:#063b3f;--fundo:#042a2d;--coral:#ff5a4e;--limao:#f4f06a;--papel:#fff;--tinta:#0b2628}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color-scheme:only light;background:var(--noite);color:#fff;font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.nome,button{font-family:Gabarito,Figtree,system-ui,sans-serif}
+h1{font-size:clamp(34px,9vw,48px);line-height:1.05;margin:0;font-weight:800}
+h2{font-size:28px;line-height:1.1;margin:0 0 18px;font-weight:800}
+p{margin:0}
+.col{width:min(100%,480px);margin:0 auto;padding-inline:20px}
+button{font-size:22px;font-weight:700;border:0;border-radius:16px;min-height:60px;padding:0 40px;background:var(--limao);color:var(--tinta);cursor:pointer}
+button:active{transform:translateY(2px)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{flex:1}
+</style>
+</head>
+<body>
+<style>
+.topo{position:relative;padding:40px 0 44px;text-align:center;overflow:hidden}
+.topo .col{position:relative}
+.fogos{position:absolute;left:50%;top:0;width:760px;height:560px;transform:translateX(-50%)}
+.sub{margin-top:10px;font-size:19px}
+.caixa{display:block;width:230px;height:auto;margin:22px auto 24px}
+.cartao{background:var(--papel);color:var(--tinta);border-radius:28px;padding:28px 22px 24px;margin-top:26px;animation:sobe .55s cubic-bezier(.2,1.3,.4,1)}
+@keyframes sobe{from{transform:translateY(60px) scale(.8);opacity:0}}
+.foto{width:210px;height:210px;border-radius:50%;object-fit:cover;display:grid;place-items:center;margin:0 auto 16px;border:7px solid var(--coral);background:var(--coral);color:#fff;font:800 104px/1 Gabarito,sans-serif}
+.nome{font-size:44px;line-height:1.05;font-weight:800;overflow-wrap:anywhere}
+.pede{margin:18px 0 10px;font-weight:600}
+.lista{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lista li{background:var(--limao);border-radius:12px;padding:10px 14px;font-weight:600;font-size:18px}
+.valor{margin-top:14px}
+.esconder{margin-top:18px;background:none;color:var(--tinta);font-size:17px;min-height:48px;padding:0 20px;text-decoration:underline;text-underline-offset:4px}
+.aviso a{color:var(--limao);display:inline-block;padding:10px 0;font-weight:600}.aviso{margin:24px auto 0;font-size:16px;max-width:36ch}
+form{display:grid;gap:12px;margin-top:26px;text-align:left}
+input{font:18px Figtree,sans-serif;min-height:56px;border:0;border-radius:14px;padding:0 16px;width:100%;color:var(--tinta);background:#fff}
+</style>
+<main>
+<style>
+#abas{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--fundo)}
+#abas button{border-radius:0;min-height:56px;padding:0 8px;font-size:17px;background:none;color:#fff;border-bottom:5px solid transparent}
+#abas button[aria-selected=true]{color:var(--limao);border-bottom-color:var(--limao)}
+#abas button:active{transform:none}#abas :focus-visible{outline-offset:-5px}
+</style>
+<div id="abas" role="tablist" aria-label="Seções" hidden><button type="button" role="tab" id="aba-amigo" aria-controls="amigo">AMIGO SECRETO</button><button type="button" role="tab" id="aba-adm" aria-controls="painel">ADM</button></div>
+<div id="amigo">
+<section class="topo" id="topo">
+<svg class="fogos" viewBox="0 0 760 560" aria-hidden="true" id="fogos"></svg>
+<div class="col">
+ <h1 id="oi">Amigo secreto</h1>
+ <p class="sub" id="sub">Abrindo o seu resultado…</p>
+ <form id="entrada" hidden>
+  <label for="codigo">Sua palavra secreta</label>
+  <input id="codigo" autocomplete="off" autocapitalize="characters" spellcheck="false">
+  <button>Abrir</button>
+ </form>
+ <div id="fechado" hidden>
+  <svg class="caixa" viewBox="0 0 230 210" role="img" aria-label="Caixa de presente fechada">
+   <rect x="25" y="82" width="180" height="122" rx="8" fill="#ff5a4e"/><rect x="25" y="82" width="180" height="16" fill="#d43d33"/>
+   <rect x="97" y="82" width="36" height="122" fill="#f4f06a"/>
+   <rect x="12" y="50" width="206" height="40" rx="8" fill="#ff756a"/><rect x="97" y="50" width="36" height="40" fill="#fffa9a"/>
+   <path d="M115 50C84 52 48 40 58 18 68-2 106 14 115 50ZM115 50c31 2 67-10 57-32C162-2 124 14 115 50Z" fill="#f4f06a"/>
+   <path d="M112 47C96 46 74 38 78 27c6-10 27 1 34 20ZM118 47c16-1 38-9 34-20-6-10-27 1-34 20Z" fill="#063b3f"/><circle cx="115" cy="49" r="11" fill="#fffa9a"/>
+  </svg>
+  <button id="mostrar">Mostrar</button>
+ </div>
+ <div class="cartao" id="aberto" hidden aria-live="polite">
+  <div id="foto"></div>
+  <p class="nome" id="nome"></p>
+  <p class="pede">Pediu uma destas opções:</p>
+  <ul class="lista" id="lista"></ul>
+  <p class="valor">Presente de R$ 30 a R$ 60</p>
+  <button class="esconder" id="esconder">Esconder</button>
+ </div>
+ <p class="aviso" id="aviso" hidden></p>
+</div>
+</section>
+<style>
+.regra{background:var(--coral);color:#2a0502;padding:32px 0}
+.festa{background:var(--fundo);padding:40px 0 56px}
+dl{margin:0}dt{color:var(--limao);font-weight:600;font-size:16px}dd{margin:2px 0 20px;font-size:19px}dd:last-child{margin-bottom:0}
+.festa a{color:#fff;text-underline-offset:4px;display:inline-block;padding:6px 0}
+.chave{font-size:32px!important}.copiar{font-size:17px;min-height:48px;padding:0 20px;margin-top:12px}
+.pix{font:800 40px/1.1 Gabarito,sans-serif;display:block}
+</style>
+<div id="resto" hidden>
+<section class="regra"><div class="col">
+ <h2>Este ano é invertido</h2>
+ <p>Na hora da troca, você não dá pistas sobre quem tirou. É você quem tenta adivinhar quem te tirou, fazendo perguntas de sim ou não.</p>
+</div></section>
+<section class="festa"><div class="col">
+ <h2>A festa</h2>
+ <dl id="festa"></dl>
+</div></section>
+</div>
+</div>
+<style>
+#painel{background:#fff;color:var(--tinta);min-height:100vh}
+#painel header{background:var(--noite);color:#fff;padding:28px 0}
+.larga{width:min(100%,1000px);margin:0 auto;padding-inline:20px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}.nums b{display:block;font:800 clamp(25px,7vw,44px)/1.05 Gabarito,sans-serif;color:var(--limao)}.nums span{font-size:15px;line-height:1.3;display:block;margin-top:4px}
+.duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px;padding-block:30px;align-items:start}@media(max-width:760px){.duas{grid-template-columns:minmax(0,1fr)}}
+.duas h2{margin-bottom:8px}.duas ul{list-style:none;margin:14px 0 0;padding:0}.duas li{display:flex;align-items:center;gap:12px;border-top:1px solid #d5dfdf}
+.duas label{display:flex;align-items:center;gap:12px;flex:1;min-height:56px;cursor:pointer;font-size:18px}
+#painel input[type=checkbox]{appearance:none;flex:none;width:30px;height:30px;min-height:0;padding:0;border:2px solid var(--noite);border-radius:9px;margin:0;display:grid;place-items:center;cursor:pointer}
+#painel input[type=checkbox]:checked{background:var(--noite)}#painel input[type=checkbox]:checked::after{content:"";width:8px;height:14px;border:solid var(--limao);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}#painel input:disabled{opacity:.4}
+.mini{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 14px;border-radius:12px;background:none;text-decoration:underline;text-underline-offset:3px}.mini[aria-pressed=true]{background:var(--limao);text-decoration:none}
+#add{display:flex;gap:10px;margin-top:16px}#add input{flex:1;border:2px solid var(--noite);min-height:50px}#add button{font-size:17px;min-height:50px;padding:0 18px}
+.envio{background:var(--limao);padding:28px 0 36px}.envio a,.envio button{display:inline-flex;align-items:center;min-height:52px;padding:0 20px;border-radius:14px;background:var(--noite);color:#fff;font:700 18px Gabarito,sans-serif;text-decoration:none;margin:16px 8px 0 0}
+.marca{flex:none;width:30px;height:30px;border-radius:50%;border:2px dashed #8aa3a3;display:grid;place-items:center}.marca.sim{border:0;background:var(--noite)}.marca.sim::after{content:"";width:8px;height:14px;border:solid var(--limao);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+#lviu li{min-height:56px}.quem{flex:1;font-size:18px}.hora{font-size:15px;text-align:right;color:#3d5557;max-width:52%}
+#painel :focus-visible{outline-color:var(--coral)}
+</style>
+<div id="painel" role="tabpanel" aria-labelledby="aba-adm" hidden>
+<header><div class="larga"><h1 id="aoi">Área do adm</h1><div class="nums"><div><b id="nv"></b><span>abriram o link</span></div><div><b id="np"></b><span>pagaram o Pix</span></div><div><b id="nt"></b><span>recebidos</span></div></div></div></header>
+<div class="larga duas"><section><h2>Amigo secreto</h2><p>Marcado sozinho quando a pessoa entra com a palavra secreta.</p><ul id="lviu"></ul></section>
+<section><h2>Pix de R$ 50</h2><p>Todos do grupo. Use “Isento” para menores de 15 anos.</p><ul id="lpix"></ul><form id="add"><input id="novo" aria-label="Nome da pessoa" placeholder="Adicionar pessoa" maxlength="30" autocomplete="off"><button>Adicionar</button></form></section></div>
+<div class="envio"><div class="larga"><p id="estado" role="status">Carregando a lista…</p><button id="sair" type="button">Sair</button></div></div>
+</div>
+</main>
+<script>
+{
+const API='https://script.google.com/macros/s/AKfycbwXRnLv2gid21Kaj7H34RPe_BjARmorY7BBAg8fwx0nmcXFlCj32qS5TUHUmWNvCrLe/exec';
+const $=i=>document.getElementById(i),enc=new TextEncoder();
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const limpa=s=>String(s||'').normalize('NFD').replace(/[^a-zA-Z]/g,'').toUpperCase();
+// fogos desenhados
+const cores=['#ff5a4e','#f4f06a','#ffffff','#7fe0d2'];
+$('fogos').innerHTML=[[150,120,95,0],[620,90,110,1],[60,370,70,3],[700,350,85,0],[545,300,45,3],[215,310,45,1]].map(([x,y,r,c])=>
+ Array.from({length:18},(_,i)=>{const a=i*Math.PI/9,p=k=>[(x+Math.cos(a)*r*k).toFixed(1),(y+Math.sin(a)*r*k).toFixed(1)],f=p(i%2?.85:1.06);
+ return `<path d="M${p(.3).join(' ')}L${p(i%2?.72:.92).join(' ')}" stroke="${cores[c]}" stroke-width="3" stroke-linecap="round" opacity=".75"/><circle cx="${f[0]}" cy="${f[1]}" r="3" fill="${cores[c]}"/>`}).join('')).join('');
+
+async function pedir(a,mais={}){
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);
+ try{const x=await fetch(API,{method:'POST',body:JSON.stringify({a,p:palavra,...mais}),credentials:'omit',redirect:'follow',signal:c.signal});return await x.json()}finally{clearTimeout(t)}
+}
+// quem é adm entra depois só com o nome, porque o aparelho lembra a palavra
+const GUARDA='amigo-ano-novo';let salvas={};try{salvas=JSON.parse(localStorage.getItem(GUARDA))||{}}catch(e){}
+const guardar=()=>{try{localStorage.setItem(GUARDA,JSON.stringify(salvas))}catch(e){}};
+let palavra='',eu=null,r=null,nomeAdm='',alvo='amigo',vez=0,relogio=0;
+
+function aba(q){
+ alvo=q;const a=q==='adm'&&eu?.adm;
+ $('abas').hidden=!nomeAdm;$('amigo').hidden=a;$('painel').hidden=!a;
+ $('aba-amigo').setAttribute('aria-selected',q!=='adm');$('aba-adm').setAttribute('aria-selected',q==='adm');
+ clearInterval(relogio);if(a){atualizar();relogio=setInterval(()=>{if(!document.hidden)atualizar()},10000)}
+ if(nomeAdm&&!eu)$('sub').textContent=q==='adm'?'Digite a sua palavra secreta para abrir o ADM. Este aparelho vai lembrar dela.':'Digite a sua palavra secreta para ver quem você tirou. Este aparelho vai lembrar dela.';
+ scrollTo(0,0);
+}
+$('aba-amigo').onclick=()=>aba('amigo');$('aba-adm').onclick=()=>aba('adm');
+$('abas').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const q=alvo==='adm'?'amigo':'adm';aba(q);$('aba-'+q).focus()}};
+
+function formulario(msg){
+ eu=r=null;$('fogos').style.opacity=.22;$('oi').textContent=nomeAdm?'Oi, '+nomeAdm+'!':'Amigo secreto';$('sub').textContent=msg;$('entrada').hidden=false;
+ for(const i of['fechado','aberto','aviso','resto'])$(i).hidden=true;
+}
+function fechar(){$('aberto').hidden=true;$('fechado').hidden=false;$('sub').textContent='Seu amigo secreto está aqui dentro'}
+const ERROS={palavra:'Não achei essa palavra. Confira a mensagem que você recebeu no WhatsApp.',espere:'Muitas tentativas. Espere 10 minutos e tente de novo.',encerrado:'A festa já passou, e este sorteio foi encerrado.'};
+async function iniciar(texto){
+ const minha=++vez;try{texto=decodeURIComponent(String(texto||'').replace(/^.*#/,''))}catch(e){}
+ const w=limpa(texto);if(!w){nomeAdm='';formulario('Digite a palavra que você recebeu no WhatsApp.');return aba('amigo')}
+ palavra=salvas[w]||w;$('entrada').hidden=true;for(const i of['fechado','aberto','aviso','resto'])$(i).hidden=true;
+ $('sub').textContent='Abrindo…';let x,d;
+ try{
+  x=await pedir('entrar');
+  if(x.ok){const f=await (await fetch('r/'+x.id+'.json')).json(),k=await crypto.subtle.importKey('raw',b64(x.k),'AES-GCM',false,['decrypt']);d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(f.n)},k,b64(f.c))))}
+ }catch(e){x={erro:'rede'}}
+ if(minha!==vez) return;
+ if(x.pede){nomeAdm=x.pede;$('codigo').value='';formulario('');return aba('amigo')}
+ if(!x.ok){if(x.erro==='palavra'&&salvas[w]){delete salvas[w];guardar()}
+  if(x.erro==='rede'||x.erro==='falha')$('codigo').value=w;
+  formulario(ERROS[x.erro]||'Não consegui abrir agora. Confira a internet e toque em Abrir de novo.');$('abas').hidden=!nomeAdm;return}
+ eu=x;r=d;const foi=alvo;nomeAdm=x.adm?x.nome:'';if(x.adm){salvas[limpa(x.nome)]=palavra;guardar()}
+ mostrarResultado();aba(x.adm&&foi==='adm'?'adm':'amigo');
+}
+function mostrarResultado(){
+ $('fogos').style.opacity=1;$('oi').textContent='Oi, '+r.para+'!';$('aviso').textContent=r.aviso;$('aviso').hidden=false;$('resto').hidden=false;
+ $('festa').replaceChildren(...r.festa.flatMap(([t,v,tipo])=>{const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=t;
+  if(tipo==='mapa'){b.append(v,document.createElement('br'));const l=document.createElement('a');l.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(v);l.target='_blank';l.rel='noopener';l.textContent='Abrir no mapa';b.append(l)}
+  else if(tipo==='pix'){const s=document.createElement('span');s.className='pix';s.textContent=v[0];b.append(s,v[1])}
+  else if(tipo==='chave'){const s=document.createElement('span'),k=document.createElement('button');s.className='pix chave';s.textContent=v[0];k.className='copiar';k.type='button';k.textContent='Copiar chave';
+   k.onclick=async()=>{try{await navigator.clipboard.writeText(v[0]);k.textContent='Copiada'}catch(e){getSelection().selectAllChildren(s);k.textContent='Segure o número para copiar'}setTimeout(()=>k.textContent='Copiar chave',2500)};b.append(s,v[1],document.createElement('br'),k)}
+  else b.textContent=v;return[a,b]}));
+ fechar();
+}
+$('mostrar').onclick=()=>{
+ let f;if(r.foto){f=new Image();f.src=r.foto;f.alt='Foto de '+r.nome}else{f=document.createElement('div');f.textContent=r.nome[0]}
+ f.className='foto';$('foto').replaceChildren(f);$('nome').textContent=r.nome;
+ $('lista').replaceChildren(...r.presentes.map(p=>{const li=document.createElement('li');li.textContent=p;return li}));
+ $('fechado').hidden=true;$('aberto').hidden=false;$('sub').textContent='Você tirou';
+ if(!eu.viu){eu.viu=true;pedir('mostrar').catch(()=>setTimeout(()=>pedir('mostrar').catch(()=>{eu&&(eu.viu=false)}),3000))}
+};
+$('esconder').onclick=fechar;
+$('entrada').onsubmit=e=>{e.preventDefault();iniciar($('codigo').value)};
+
+// ADM: a lista vem do banco, igual para os dois adms
+const quando=t=>new Date(t).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+let gravando=0;const estado=t=>$('estado').textContent=t;
+async function atualizar(){if(gravando) return;const quem=palavra;try{const x=await pedir('lista');if(x.ok&&!gravando&&quem===palavra)pintar(x);else if(!x.ok)estado('Não consegui atualizar a lista.')}catch(e){estado('Sem conexão. A lista volta a atualizar sozinha.')}}
+async function mudar(a,mais,el){gravando++;if(el)el.disabled=true;estado('Salvando…');let x;try{x=await pedir(a,mais)}catch(e){}gravando--;
+ if(x?.ok){if(!gravando)pintar(x)}else{estado('Não salvou. Tente de novo.');if(!gravando)await atualizar();estado('Não salvou. Tente de novo.')}return x?.ok}
+function pintar(x){
+ const foco=document.activeElement?.id;
+ $('aoi').textContent='Oi, '+nomeAdm+'!';
+ $('lviu').replaceChildren(...x.sorteio.map(s=>{const li=document.createElement('li'),n=document.createElement('span'),t=document.createElement('span'),m=document.createElement('span');
+  m.className='marca'+(s.e?' sim':'');m.setAttribute('aria-hidden','true');n.className='quem';n.textContent=s.nome;t.className='hora';t.textContent=s.m?'Viu em '+quando(s.m):s.e?'Abriu, falta tocar em Mostrar':'Ainda não abriu';li.append(m,n,t);return li}));
+ $('lpix').replaceChildren(...x.pix.map(p=>{const li=document.createElement('li'),l=document.createElement('label'),c=document.createElement('input'),b=document.createElement('button');
+  c.type='checkbox';c.id='p-'+p.id;c.checked=p.s==='sim';c.disabled=p.s==='isento';c.onchange=()=>mudar('pix',{id:p.id,s:c.checked?'sim':''},c);l.append(c,p.nome);
+  b.type='button';b.className='mini';b.id='i-'+p.id;b.textContent='Isento';b.setAttribute('aria-label','Isento: '+p.nome);b.setAttribute('aria-pressed',p.s==='isento');b.onclick=()=>mudar('pix',{id:p.id,s:p.s==='isento'?'':'isento'},b);li.append(l);
+  if(p.extra){const d=document.createElement('button');d.type='button';d.className='mini';d.id='d-'+p.id;d.textContent='Tirar';d.setAttribute('aria-label','Tirar da lista: '+p.nome);d.onclick=()=>mudar('menos',{id:p.id},d);li.append(d)}
+  li.append(b);return li}));
+ const pg=x.pix.filter(p=>p.s==='sim').length;
+ $('nv').textContent=x.sorteio.filter(s=>s.e).length+' de '+x.sorteio.length;$('np').textContent=pg+' de '+x.pix.filter(p=>p.s!=='isento').length;$('nt').textContent='R$ '+(pg*50).toLocaleString('pt-BR');
+ estado('Atualizado às '+new Date().toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'})+'. A lista é a mesma para os dois adms.');
+ if(foco&&foco!==document.activeElement?.id)$(foco)?.focus({preventScroll:true});
+}
+$('add').onsubmit=async e=>{e.preventDefault();const n=$('novo').value.trim();if(n&&await mudar('mais',{nome:n}))$('novo').value=''};
+$('sair').onclick=()=>{delete salvas[limpa(nomeAdm)];guardar();history.replaceState(null,'',location.pathname);nomeAdm='';alvo='amigo';$('codigo').value='';iniciar('')};
+addEventListener('hashchange',()=>iniciar(location.hash));
+iniciar(location.hash);
+}
+</script>
+</body>
+</html>
