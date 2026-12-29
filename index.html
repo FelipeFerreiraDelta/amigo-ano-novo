@@ -153,10 +153,10 @@ let palavra='',eu=null,r=null,nomeAdm='',alvo='amigo',vez=0,relogio=0;
 
 function aba(q){
  alvo=q;const a=q==='adm'&&eu?.adm;
- $('abas').hidden=!nomeAdm;$('amigo').hidden=a;$('painel').hidden=!a;
+ $('abas').hidden=!eu?.adm;$('amigo').hidden=a;$('painel').hidden=!a;
  $('aba-amigo').setAttribute('aria-selected',q!=='adm');$('aba-adm').setAttribute('aria-selected',q==='adm');
  clearInterval(relogio);if(a){atualizar();relogio=setInterval(()=>{if(!document.hidden)atualizar()},10000)}
- if(nomeAdm&&!eu)$('sub').textContent=q==='adm'?'Digite a sua palavra secreta para abrir o ADM. Este aparelho vai lembrar dela.':'Digite a sua palavra secreta para ver quem você tirou. Este aparelho vai lembrar dela.';
+ if(nomeAdm&&!eu)$('sub').textContent='Digite a sua palavra secreta. Este aparelho vai lembrar dela.';
  scrollTo(0,0);
 }
 $('aba-amigo').onclick=()=>aba('amigo');$('aba-adm').onclick=()=>aba('adm');
@@ -181,7 +181,7 @@ async function iniciar(texto){
  if(x.pede){nomeAdm=x.pede;$('codigo').value='';formulario('');return aba('amigo')}
  if(!x.ok){if(x.erro==='palavra'&&salvas[w]){delete salvas[w];guardar()}
   if(x.erro==='rede'||x.erro==='falha')$('codigo').value=w;
-  formulario(ERROS[x.erro]||'Não consegui abrir agora. Confira a internet e toque em Abrir de novo.');$('abas').hidden=!nomeAdm;return}
+  formulario(ERROS[x.erro]||'Não consegui abrir agora. Confira a internet e toque em Abrir de novo.');$('abas').hidden=true;return}
  eu=x;r=d;const foi=alvo;nomeAdm=x.adm?x.nome:'';if(x.adm){salvas[limpa(x.nome)]=palavra;guardar()}
  mostrarResultado();aba(x.adm&&foi==='adm'?'adm':'amigo');
 }
